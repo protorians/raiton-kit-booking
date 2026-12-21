@@ -1,0 +1,55 @@
+# @raiton/kit-booking
+
+Availability, calendars, resources, atomic bookings, deposits and no-show management.
+
+## Install
+
+```bash
+bun add @raiton/kit-booking
+bunx raiton kit-booking init --capabilities availability,calendars,resources,bookings,deposits,no-show
+```
+
+## Minimal usage
+
+```ts
+BOOKING_WAITLIST_UNAVAILABLE
+```
+
+## Capabilities
+
+- `foundation` — Kernel, configuration, adapter, plugin, diagnostic, CLI, audit and events.
+- `availability` — Weekly rules, timezones, exceptions, slot duration and capacity.
+- `calendars` (requires availability) — Per-resource calendars, external sync and permissions.
+- `resources` (requires availability) — Bookable resources, attributes, capacity and pricing.
+- `bookings` (requires calendars) — Atomic slot locks, idempotent bookings, confirmation, reschedule, cancel and completion.
+- `deposits` (requires bookings) — Deposits, payment hook, refunds and cancellation policy forfeiture.
+- `no-show` (requires bookings) — Detection policy, fees, contestation, resolution and waitlist filling.
+
+## Surfaces
+
+- REST: guarded controller `/...` + `BOOKING_HTTP_CONTRACTS`, public `/booking/health`.
+- CQRS: one command/query and handler per action (`booking.*`).
+- GraphQL: optional guarded resolver delegating to the same services.
+- MCP: `booking.*` tools per capability with scopes; agent tools alias.
+- Studio: `BOOKING_STUDIO_RESOURCES`.
+- CLI: `raiton kit-booking init|seed|doctor|capabilities|generate`.
+- Jobs: `BOOKING_JOBS`, `planKitBookingJobs(config)`.
+- Persistence: `KitBookingAdapter`, `MemoryKitBookingAdapter`, `planPersistence`, `writePersistence`.
+
+## Rules
+
+- Fail closed on invalid configuration, missing capabilities/dependencies/secrets, incomplete adapters and authorization.
+- Never cross tenant boundaries; foreign and absent records return not-found.
+- Use action dispatch or explicit service methods through the kernel; surfaces delegate to the same services.
+- No secret or unnecessary PII in events, audit metadata, errors or CLI output.
+- Optional `@raiton/*` peers are injected through hooks; never statically imported.
+
+## Errors
+
+Stable `BOOKING_*` codes with French default messages, HTTP statuses and docs links: see `docs/errors.md` and `docs/errors.fr.md`.
+
+## Docs
+
+- `README.md` (English) and `README.fr.md` (French)
+- `docs/errors.md` / `docs/errors.fr.md`
+- `AGENTS.md`
