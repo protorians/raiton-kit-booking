@@ -59,7 +59,7 @@ export abstract class KitBookingDomainCommand extends RaitonCommand {
 export class InitCommand extends KitBookingDomainCommand {
   readonly name = "init"
   readonly description = "Configure @raiton/kit-booking dans une application Raiton"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
   register(): void {
     this.define(this.parentCommand, "init", this.description, command => {
       command
@@ -82,7 +82,7 @@ export class InitCommand extends KitBookingDomainCommand {
 export class SeedCommand extends KitBookingDomainCommand {
   readonly name = "seed"
   readonly description = "Charge des données de démonstration"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
   register(): void {
     this.define(this.parentCommand, "seed", this.description, command => {
       command
@@ -97,7 +97,7 @@ export class SeedCommand extends KitBookingDomainCommand {
 export class DoctorCommand extends KitBookingDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique la configuration, les migrations et les dépendances"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
   register(): void {
     this.define(this.parentCommand, "doctor", this.description, command => {
       command
@@ -112,7 +112,7 @@ export class DoctorCommand extends KitBookingDomainCommand {
 export class CapabilitiesCommand extends KitBookingDomainCommand {
   readonly name = "capabilities"
   readonly description = "Liste les capacités du kit et leur activation"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
   register(): void {
     this.define(this.parentCommand, "capabilities", this.description, command => {
       command.option("--json", "Sortie JSON")
@@ -124,7 +124,7 @@ export class CapabilitiesCommand extends KitBookingDomainCommand {
 export class GenerateCommand extends KitBookingDomainCommand {
   readonly name = "generate"
   readonly description = "Génère les artefacts de persistance ORM-agnostiques"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
   register(): void {
     this.define(this.parentCommand, "generate", this.description, command => {
       command
@@ -145,7 +145,7 @@ const DOMAIN_COMMANDS = [InitCommand, SeedCommand, DoctorCommand, CapabilitiesCo
 export default class KitBookingCommand extends KitBookingDomainCommand {
   readonly name = "kit-booking"
   readonly description = "Booking kit (@raiton/kit-booking)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
   register(): void {
     const parent = this.parentCommand
     for (const CommandClass of DOMAIN_COMMANDS) {

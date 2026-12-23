@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {KitBookingRuntime} from "../kernel.ts"
 import type {BookingContext} from "../types.ts"
 
@@ -16,9 +16,10 @@ function dataOf(data: any): Record<string, any> {
 }
 
 /** MCP tools of @raiton/kit-booking. Tools delegate to the same kernel services as REST, GraphQL and CLI. */
+@Hookable()
 @McpServer({
   name: "booking",
-  version: "0.1.0",
+  version: "0.1.0-beta.2",
   description: "Availability, calendars, resources, atomic bookings, deposits and no-show management.",
   path: "/__raiton/mcp/booking",
   exposeDestructive: false,

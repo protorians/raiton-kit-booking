@@ -1,5 +1,5 @@
 export const MODEL_VERSION = 1
-export const GENERATOR_VERSION = "0.1.0"
+export const GENERATOR_VERSION = "0.1.0-beta.2"
 
 export type EntityArtifact = "schema" | "model" | "repository" | "migration" | "adapter"
 export type FieldType = "uuid" | "string" | "text" | "integer" | "number" | "boolean" | "timestamp" | "json" | "enum"

@@ -1,6 +1,6 @@
 import "reflect-metadata"
 import {Authenticate, CurrentUser, Public, Scopes} from "raiton/auth"
-import {Body, Controllable, Get, HealthCheck, Post, Req} from "raiton/framework"
+import {Body, Controllable, Get, HealthCheck, Hookable, Post, Req} from "raiton/framework"
 import {Input, Output} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
 import {KitBookingRuntime} from "../kernel.ts"
@@ -105,6 +105,7 @@ function principalOrFail(principal: AuthPrincipal | null): AuthPrincipal {
   return principal
 }
 
+@Hookable()
 @Controllable("/booking")
 export class KitBookingController {
   @Get("/health")

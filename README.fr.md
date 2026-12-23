@@ -5,8 +5,8 @@
 > Disponibilités, calendriers, ressources, réservations atomiques, acomptes et no-show.
 
 **Famille** : Domain Kits  
-**Framework cible** : Raiton `6.22.0-beta.48`  
-**Version du paquet** : `0.1.0-beta.1`
+**Framework cible** : Raiton `6.23.2-beta.51`  
+**Version du paquet** : `0.1.0-beta.2`
 
 ## Démarrage rapide
 

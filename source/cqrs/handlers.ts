@@ -1,5 +1,6 @@
 import "reflect-metadata"
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {KitBookingRuntime, type KitBookingKernel} from "../kernel.ts"
 import type {BookingContext} from "../types.ts"
 import * as C from "./contracts.ts"
@@ -17,6 +18,7 @@ function ctxOf(payload: Record<string, any>): BookingContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ResourcesCreateCommand)
 export class ResourcesCreateCommandHandler {
   async handle(message: any) {
@@ -24,6 +26,7 @@ export class ResourcesCreateCommandHandler {
       kernel().serviceFor("resources").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.ResourcesUpdateCommand)
 export class ResourcesUpdateCommandHandler {
   async handle(message: any) {
@@ -31,6 +34,7 @@ export class ResourcesUpdateCommandHandler {
       kernel().serviceFor("resources").execute("update", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.ResourcesGetQuery)
 export class ResourcesGetQueryHandler {
   async handle(message: any) {
@@ -38,6 +42,7 @@ export class ResourcesGetQueryHandler {
       kernel().serviceFor("resources").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.ResourcesListQuery)
 export class ResourcesListQueryHandler {
   async handle(message: any) {
@@ -45,6 +50,7 @@ export class ResourcesListQueryHandler {
       kernel().serviceFor("resources").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.AvailabilitySetRulesCommand)
 export class AvailabilitySetRulesCommandHandler {
   async handle(message: any) {
@@ -52,6 +58,7 @@ export class AvailabilitySetRulesCommandHandler {
       kernel().serviceFor("availability").execute("set-rules", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.AvailabilityGetRulesQuery)
 export class AvailabilityGetRulesQueryHandler {
   async handle(message: any) {
@@ -59,6 +66,7 @@ export class AvailabilityGetRulesQueryHandler {
       kernel().serviceFor("availability").execute("get-rules", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.AvailabilitySlotsQuery)
 export class AvailabilitySlotsQueryHandler {
   async handle(message: any) {
@@ -66,6 +74,7 @@ export class AvailabilitySlotsQueryHandler {
       kernel().serviceFor("availability").execute("slots", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CalendarsCreateCommand)
 export class CalendarsCreateCommandHandler {
   async handle(message: any) {
@@ -73,6 +82,7 @@ export class CalendarsCreateCommandHandler {
       kernel().serviceFor("calendars").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.CalendarsGetQuery)
 export class CalendarsGetQueryHandler {
   async handle(message: any) {
@@ -80,6 +90,7 @@ export class CalendarsGetQueryHandler {
       kernel().serviceFor("calendars").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CalendarsUpdateCommand)
 export class CalendarsUpdateCommandHandler {
   async handle(message: any) {
@@ -87,6 +98,7 @@ export class CalendarsUpdateCommandHandler {
       kernel().serviceFor("calendars").execute("update", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.CalendarsListQuery)
 export class CalendarsListQueryHandler {
   async handle(message: any) {
@@ -94,6 +106,7 @@ export class CalendarsListQueryHandler {
       kernel().serviceFor("calendars").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.CalendarsSyncCommand)
 export class CalendarsSyncCommandHandler {
   async handle(message: any) {
@@ -101,6 +114,7 @@ export class CalendarsSyncCommandHandler {
       kernel().serviceFor("calendars").execute("sync", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.BookingsCreateCommand)
 export class BookingsCreateCommandHandler {
   async handle(message: any) {
@@ -108,6 +122,7 @@ export class BookingsCreateCommandHandler {
       kernel().serviceFor("bookings").execute("create", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.BookingsConfirmCommand)
 export class BookingsConfirmCommandHandler {
   async handle(message: any) {
@@ -115,6 +130,7 @@ export class BookingsConfirmCommandHandler {
       kernel().serviceFor("bookings").execute("confirm", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.BookingsRescheduleCommand)
 export class BookingsRescheduleCommandHandler {
   async handle(message: any) {
@@ -122,6 +138,7 @@ export class BookingsRescheduleCommandHandler {
       kernel().serviceFor("bookings").execute("reschedule", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.BookingsCancelCommand)
 export class BookingsCancelCommandHandler {
   async handle(message: any) {
@@ -129,6 +146,7 @@ export class BookingsCancelCommandHandler {
       kernel().serviceFor("bookings").execute("cancel", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.BookingsCompleteCommand)
 export class BookingsCompleteCommandHandler {
   async handle(message: any) {
@@ -136,6 +154,7 @@ export class BookingsCompleteCommandHandler {
       kernel().serviceFor("bookings").execute("complete", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.BookingsGetQuery)
 export class BookingsGetQueryHandler {
   async handle(message: any) {
@@ -143,6 +162,7 @@ export class BookingsGetQueryHandler {
       kernel().serviceFor("bookings").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.BookingsListQuery)
 export class BookingsListQueryHandler {
   async handle(message: any) {
@@ -150,6 +170,7 @@ export class BookingsListQueryHandler {
       kernel().serviceFor("bookings").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.DepositsRequestCommand)
 export class DepositsRequestCommandHandler {
   async handle(message: any) {
@@ -157,6 +178,7 @@ export class DepositsRequestCommandHandler {
       kernel().serviceFor("deposits").execute("request", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.DepositsPayCommand)
 export class DepositsPayCommandHandler {
   async handle(message: any) {
@@ -164,6 +186,7 @@ export class DepositsPayCommandHandler {
       kernel().serviceFor("deposits").execute("pay", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.DepositsRefundCommand)
 export class DepositsRefundCommandHandler {
   async handle(message: any) {
@@ -171,6 +194,7 @@ export class DepositsRefundCommandHandler {
       kernel().serviceFor("deposits").execute("refund", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.DepositsForfeitCommand)
 export class DepositsForfeitCommandHandler {
   async handle(message: any) {
@@ -178,6 +202,7 @@ export class DepositsForfeitCommandHandler {
       kernel().serviceFor("deposits").execute("forfeit", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.DepositsGetQuery)
 export class DepositsGetQueryHandler {
   async handle(message: any) {
@@ -185,6 +210,7 @@ export class DepositsGetQueryHandler {
       kernel().serviceFor("deposits").execute("get", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.NoShowSetPolicyCommand)
 export class NoShowSetPolicyCommandHandler {
   async handle(message: any) {
@@ -192,6 +218,7 @@ export class NoShowSetPolicyCommandHandler {
       kernel().serviceFor("no-show").execute("set-policy", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.NoShowDetectCommand)
 export class NoShowDetectCommandHandler {
   async handle(message: any) {
@@ -199,6 +226,7 @@ export class NoShowDetectCommandHandler {
       kernel().serviceFor("no-show").execute("detect", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.NoShowMarkCommand)
 export class NoShowMarkCommandHandler {
   async handle(message: any) {
@@ -206,6 +234,7 @@ export class NoShowMarkCommandHandler {
       kernel().serviceFor("no-show").execute("mark", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.NoShowContestCommand)
 export class NoShowContestCommandHandler {
   async handle(message: any) {
@@ -213,6 +242,7 @@ export class NoShowContestCommandHandler {
       kernel().serviceFor("no-show").execute("contest", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.NoShowResolveCommand)
 export class NoShowResolveCommandHandler {
   async handle(message: any) {
@@ -220,6 +250,7 @@ export class NoShowResolveCommandHandler {
       kernel().serviceFor("no-show").execute("resolve", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.NoShowListQuery)
 export class NoShowListQueryHandler {
   async handle(message: any) {
@@ -227,6 +258,7 @@ export class NoShowListQueryHandler {
       kernel().serviceFor("no-show").execute("list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.NoShowWaitlistAddCommand)
 export class NoShowWaitlistAddCommandHandler {
   async handle(message: any) {
@@ -234,6 +266,7 @@ export class NoShowWaitlistAddCommandHandler {
       kernel().serviceFor("no-show").execute("waitlist-add", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @QueryHandler(C.NoShowWaitlistListQuery)
 export class NoShowWaitlistListQueryHandler {
   async handle(message: any) {
@@ -241,6 +274,7 @@ export class NoShowWaitlistListQueryHandler {
       kernel().serviceFor("no-show").execute("waitlist-list", message.payload, ctxOf(message.payload)))
   }
 }
+@Hookable()
 @CommandHandler(C.NoShowWaitlistFillCommand)
 export class NoShowWaitlistFillCommandHandler {
   async handle(message: any) {
